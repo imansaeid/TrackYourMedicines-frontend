@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">TYM</string>
+    <string name="app_full_name" translatable="false">Track Your Medicines</string>
+    <string name="app_tagline">Your medicines, safe and on time</string>
+
+    <!-- Common -->
+    <string name="action_continue">Continue</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_next">Next</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_add">Add</string>
+    <string name="action_done">Done</string>
+    <string name="optional">Optional</string>
+    <string name="loading">Loading…</string>
+    <string name="error_network">Can\'t reach the server. Check your connection or the server address in Settings.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_session_expired">Your session has expired. Please sign in again.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_medicines">Medicines</string>
+    <string name="nav_history">History</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_add_medicine">Add medicine</string>
+
+    <!-- Onboarding -->
+    <string name="onboard1_title">All your medicines in one place</string>
+    <string name="onboard1_desc">Add what you take, when you take it, and how. TYM builds your daily plan.</string>
+    <string name="onboard2_title">Safety checks before every new medicine</string>
+    <string name="onboard2_desc">We compare active ingredients with what you already take, your allergies and your conditions.</string>
+    <string name="onboard3_title">Reminders you can answer</string>
+    <string name="onboard3_desc">Mark a dose as taken or not taken straight from the notification, even on the lock screen.</string>
+    <string name="onboard_card1">Metformin · 08:00</string>
+    <string name="onboard_card2">No interactions found</string>
+    <string name="onboard_card3">Logged as taken</string>
+    <string name="onboard_get_started">Get started</string>
+    <string name="onboard_have_account">I already have an account</string>
+    <string name="onboard_page">Page %1$d of %2$d</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Sign in to see today\'s plan.</string>
+    <string name="field_email">Email</string>
+    <string name="field_password">Password</string>
+    <string name="field_confirm_password">Confirm password</string>
+    <string name="field_full_name">Full name</string>
+    <string name="field_phone">Phone number</string>
+    <string name="login_button">Sign in</string>
+    <string name="login_no_account">New to TYM?</string>
+    <string name="login_create_account">Create an account</string>
+    <string name="login_failed">Email or password is incorrect.</string>
+    <string name="server_settings">Server settings</string>
+
+    <!-- Validation -->
+    <string name="error_required">This field is required</string>
+    <string name="error_email">Enter a valid email address</string>
+    <string name="error_password_short">Use at least 8 characters</string>
+    <string name="error_password_match">Passwords don\'t match</string>
+    <string name="error_phone">Enter a valid phone number</string>
+    <string name="error_birth_year">Choose your birth year</string>
+    <string name="error_gender">Choose an option</string>
+
+    <!-- Register -->
+    <string name="register_step">Step %1$d of %2$d</string>
+    <string name="register_account_title">Create your account</string>
+    <string name="register_account_subtitle">You\'ll use your email to sign in.</string>
+    <string name="register_about_title">A little about you</string>
+    <string name="register_about_subtitle">Age and sex help us explain medicine warnings that apply to you.</string>
+    <string name="field_gender">Sex</string>
+    <string name="gender_female">Female</string>
+    <string name="gender_male">Male</string>
+    <string name="field_birth_year">Birth year</string>
+    <string name="age_years">%1$d years old</string>
+    <string name="register_conditions_title">Do you have any chronic conditions?</string>
+    <string name="register_conditions_subtitle">We check new medicines against them. You can change this later in your profile.</string>
+    <string name="register_allergies_title">Any medicine allergies?</string>
+    <string name="register_allergies_subtitle">If a medicine contains something you\'re allergic to, we\'ll warn you before you add it.</string>
+    <string name="none_of_these">None of these</string>
+    <string name="add_other">Add another</string>
+    <string name="add_other_condition_hint">Condition name</string>
+    <string name="add_other_allergy_hint">Medicine or ingredient</string>
+    <string name="safety_profile_switch">Activate safety profile</string>
+    <string name="safety_profile_switch_desc">Use my conditions and allergies when checking new medicines.</string>
+    <string name="register_create">Create account</string>
+    <string name="register_creating">Creating your account…</string>
+    <string name="register_email_taken">This email is already registered. Try signing in.</string>
+    <string name="register_have_account">Already have an account?</string>
+    <string name="register_sign_in">Sign in</string>
+    <string name="register_welcome">Welcome, %1$s!</string>
+
+    <!-- Chronic conditions (values sent to the server stay in English) -->
+    <string name="condition_diabetes">Diabetes</string>
+    <string name="condition_hypertension">High blood pressure</string>
+    <string name="condition_heart_disease">Heart disease</string>
+    <string name="condition_asthma">Asthma</string>
+    <string name="condition_copd">COPD</string>
+    <string name="condition_kidney_disease">Kidney disease</string>
+    <string name="condition_liver_disease">Liver disease</string>
+    <string name="condition_thyroid">Thyroid disorder</string>
+    <string name="condition_high_cholesterol">High cholesterol</string>
+    <string name="condition_epilepsy">Epilepsy</string>
+    <string name="condition_stomach_ulcer">Stomach ulcer</string>
+    <string name="condition_pregnancy">Pregnancy</string>
+
+    <!-- Allergies -->
+    <string name="allergy_penicillin">Penicillin</string>
+    <string name="allergy_aspirin">Aspirin</string>
+    <string name="allergy_ibuprofen">Ibuprofen</string>
+    <string name="allergy_sulfa">Sulfa drugs</string>
+    <string name="allergy_codeine">Codeine</string>
+    <string name="allergy_cephalosporin">Cephalosporins</string>
+    <string name="allergy_lactose">Lactose</string>
+    <string name="allergy_paracetamol">Paracetamol</string>
+
+    <!-- Server settings -->
+    <string name="server_dialog_title">Server address</string>
+    <string name="server_dialog_message">The address of the TYM server on your network, for example http://192.168.1.45:8000/</string>
+    <string name="server_saved">Server address saved</string>
+    <string name="error_url">Enter an address that starts with http:// or https://</string>
+    <!-- Settings -->
+    <string name="language_en" translatable="false">English</string>
+    <string name="language_tr" translatable="false">Türkçe</string>
+    <string name="language_ar" translatable="false">العربية</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_theme">Appearance</string>
+    <string name="theme_system">Same as device</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="logout">Sign out</string>
+    <string name="logout_confirm_title">Sign out?</string>
+    <string name="logout_confirm_message">Your reminders on this phone will stop until you sign in again.</string>
+
+    <!-- Dose instructions -->
+    <string name="instruction_none">No special instruction</string>
+    <string name="instruction_before_meal">Before meal</string>
+    <string name="instruction_after_meal">After meal</string>
+    <string name="instruction_with_meal">With meal</string>
+    <string name="instruction_empty_stomach">On an empty stomach</string>
+    <string name="instruction_before_sleep">Before sleep</string>
+
+    <!-- Home -->
+    <string name="greeting_morning">Good morning, %1$s</string>
+    <string name="greeting_afternoon">Good afternoon, %1$s</string>
+    <string name="greeting_evening">Good evening, %1$s</string>
+    <string name="home_progress_title">Today\'s progress</string>
+    <string name="home_doses_label">doses</string>
+    <string name="home_progress_a11y">%1$d of %2$d doses taken today</string>
+    <plurals name="home_doses_left">
+        <item quantity="one">%d dose left today.</item>
+        <item quantity="other">%d doses left today.</item>
+    </plurals>
+    <plurals name="home_streak">
+        <item quantity="one">%d-day streak</item>
+        <item quantity="other">%d-day streak</item>
+    </plurals>
+    <string name="home_all_taken">Every dose is logged. Well done!</string>
+    <string name="home_no_doses_today">Nothing planned for today.</string>
+    <string name="safety_active">Safety profile active</string>
+    <string name="safety_limited">Safety checks limited</string>
+    <string name="home_next_dose">Next dose · %1$s</string>
+    <string name="home_late_dose">Late dose · %1$s</string>
+    <string name="time_in">in %1$s</string>
+    <string name="time_late">%1$s late</string>
+    <string name="time_now">now</string>
+    <string name="duration_min">%1$d min</string>
+    <string name="duration_hours">%1$d h %2$d min</string>
+    <string name="dose_taken">Taken</string>
+    <string name="dose_not_taken">Not taken</string>
+    <string name="status_taken">Taken</string>
+    <string name="status_missed">Missed</string>
+    <string name="status_late">Late</string>
+    <string name="status_upcoming">Upcoming</string>
+    <string name="home_quick_actions">Quick Actions</string>
+    <string name="home_scan_medicine">Scan Medicine</string>
+    <string name="scan_info_title">Medicine Info</string>
+    <string name="scan_info_ingredient">Active Ingredient</string>
+    <string name="scan_info_form">Form</string>
+    <string name="scan_info_strength">Strength</string>
+    <string name="scan_info_description">Description</string>
+    <string name="scan_info_not_found">Medicine not found in database</string>
+    <string name="scan_info_add_to_my_medicines">Add to My Medicines</string>
+    <string name="home_today">Today</string>
+    <string name="home_calendar">Calendar</string>
+    <string name="home_empty_title">Add your first medicine</string>
+    <string name="home_empty_desc">Add a medicine and the times you take it. Your daily plan will appear here.</string>
+    <string name="home_all_done_title">All done for today</string>
+    <string name="home_all_done_desc">You\'ve answered every dose. See you tomorrow.</string>
+    <plurals name="home_interactions">
+        <item quantity="one">%d interaction between your medicines</item>
+        <item quantity="other">%d interactions between your medicines</item>
+    </plurals>
+    <string name="home_interactions_action">Review</string>
+    <string name="dose_logged_taken">Logged as taken</string>
+    <string name="dose_logged_missed">Marked as not taken</string>
+    <string name="dose_sheet_question">Did you take this dose?</string>
+    <string name="dose_scheduled_for">Scheduled for %1$s</string>
+    <string name="profile_a11y">Open profile</string>
+
+    <!-- Medicines list -->
+    <string name="medicines_title">My medicines</string>
+    <string name="medicines_filter_active">Active</string>
+    <string name="medicines_filter_completed">Completed</string>
+    <string name="medicines_search_hint">Search my medicines</string>
+    <string name="medicines_empty_title">No medicines yet</string>
+    <string name="medicines_empty_desc">Tap Add medicine to search the catalog or scan a box.</string>
+    <string name="medicines_completed_empty">No finished courses yet.</string>
+    <string name="type_permanent">Permanent</string>
+    <string name="type_temporary">Course</string>
+    <string name="course_completed">Course completed</string>
+    <plurals name="course_days_left">
+        <item quantity="one">%d day left</item>
+        <item quantity="other">%d days left</item>
+    </plurals>
+    <plurals name="times_per_day">
+        <item quantity="one">Once a day</item>
+        <item quantity="other">%d times a day</item>
+    </plurals>
+    <string name="no_times_set">No reminder times</string>
+
+    <!-- Medicine details -->
+    <string name="detail_schedule">Schedule</string>
+    <string name="detail_course">Course</string>
+    <string name="detail_dosage">Dosage</string>
+    <string name="detail_form">Form</string>
+    <string name="detail_strength">Strength</string>
+    <string name="detail_started">Started</string>
+    <string name="detail_ends">Ends</string>
+    <string name="detail_no_end">No end date</string>
+    <string name="detail_last7">Last 7 days</string>
+    <string name="detail_adherence">%1$d of %2$d doses taken</string>
+    <string name="detail_no_history">No doses logged yet.</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="delete_confirm_title">Delete %1$s?</string>
+    <string name="delete_confirm_message">Its reminders and schedule will be removed. Your dose history stays in your records.</string>
+    <string name="medicine_deleted">Medicine deleted</string>
+    <string name="medicine_updated">Changes saved</string>
+    <string name="edit_title">Edit medicine</string>
+    <string name="edit_times_note">To change reminder times, delete the medicine and add it again.</string>
+
+    <!-- Add medicine wizard -->
+    <string name="add_title">Add medicine</string>
+    <string name="add_step_find">Find your medicine</string>
+    <string name="add_step_find_desc">Search by name or scan the box.</string>
+    <string name="add_search_hint">Medicine name, e.g. Parol</string>
+    <string name="add_scan_button">Scan the box</string>
+    <string name="add_scan_desc">AI reads the name from the package</string>
+    <string name="add_search_empty">No medicine found for “%1$s”. Try another spelling or scan the box.</string>
+    <string name="add_search_min">Type at least 2 letters</string>
+    <string name="add_selected">Selected</string>
+    <string name="add_change">Change</string>
+    <string name="add_step_how">How do you take it?</string>
+    <string name="add_step_how_desc">This helps us plan your reminders.</string>
+    <string name="field_dosage">Dose per time</string>
+    <string name="field_dosage_hint">e.g. 1 tablet, 5 ml</string>
+    <string name="dosage_one_tablet">1 tablet</string>
+    <string name="dosage_two_tablets">2 tablets</string>
+    <string name="dosage_half_tablet">½ tablet</string>
+    <string name="dosage_5ml">5 ml</string>
+    <string name="field_type">Type</string>
+    <string name="type_permanent_desc">No end date, for chronic conditions</string>
+    <string name="type_temporary_desc">A fixed number of days</string>
+    <string name="field_duration">Duration</string>
+    <plurals name="duration_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="duration_custom">Custom</string>
+    <string name="field_custom_days">Number of days</string>
+    <string name="field_start_date">Start date</string>
+    <string name="course_ends_on">Last day: %1$s</string>
+    <string name="add_step_when">When do you take it?</string>
+    <string name="add_step_when_desc">We\'ll remind you at these times.</string>
+    <string name="field_frequency">Times a day</string>
+    <string name="frequency_x">%1$d×</string>
+    <string name="dose_n">Dose %1$d</string>
+    <string name="field_time">Time</string>
+    <string name="field_instruction">Instruction</string>
+    <string name="add_save">Add medicine</string>
+    <string name="add_saving">Checking safety…</string>
+    <string name="add_success">%1$s added. Reminders are on.</string>
+    <string name="add_success_warning">%1$s added with a safety note.</string>
+    <string name="error_select_medicine">Choose a medicine first</string>
+    <string name="error_days">Enter 1–365 days</string>
+    <string name="error_duplicate_time">Two doses can\'t share the same time</string>
+    <string name="schedule_failed">The medicine was added, but some reminder times could not be saved.</string>
+
+    <!-- Interaction / allergy warning -->
+    <string name="warn_title_high">Check before you add</string>
+    <string name="warn_title_medium">Use with care</string>
+    <string name="warn_title_low">Minor interaction</string>
+    <string name="warn_title_allergy">Possible allergy</string>
+    <string name="severity_high">High risk interaction</string>
+    <string name="severity_medium">Medium risk interaction</string>
+    <string name="severity_low">Low risk interaction</string>
+    <string name="severity_allergy">Allergy warning</string>
+    <string name="warn_adding">Adding</string>
+    <string name="warn_you_take">You take</string>
+    <string name="warn_your_allergy">Your allergy</string>
+    <string name="warn_existing_unknown">One of your medicines</string>
+    <string name="warn_allergy_desc">%1$s may contain %2$s, which you listed as an allergy.</string>
+    <string name="warn_generic_desc">These medicines can affect each other.</string>
+    <string name="warn_source">Source: DDInter interaction database</string>
+    <string name="warn_what_to_do">What you can do</string>
+    <string name="warn_step1">Ask your doctor or pharmacist before taking both.</string>
+    <string name="warn_step2">If your doctor prescribed both, you can still add it. We\'ll keep reminding you.</string>
+    <string name="warn_step3_high">Watch for unusual side effects and get help if you feel unwell.</string>
+    <string name="warn_step_allergy">If you\'ve had a reaction to this before, don\'t take it without medical advice.</string>
+    <string name="warn_confirm">My doctor knows and I want to add it.</string>
+    <string name="warn_dont_add">Don\'t add</string>
+    <string name="warn_add_anyway">Add anyway</string>
+    <string name="warn_added_title">Added, with a safety note</string>
+    <string name="warn_ok">Got it</string>
+
+    <!-- Phase 4-6 extras -->
+    <string name="error_end_before_start">The end date can\'t be before the start date</string>
+    <string name="warn_server_blocked">The server still blocks this combination. Please talk to your doctor or pharmacist.</string>
+    <string name="scan_title">Scan the medicine box</string>
+    <string name="scan_hint">Fit the medicine name on the box inside the frame, then tap the button.</string>
+    <string name="scan_capture">Take photo</string>
+    <string name="scan_gallery">Choose a photo</string>
+    <string name="scan_reading">Reading the text…</string>
+    <string name="scan_identifying">AI is identifying the medicine…</string>
+    <string name="scan_ai_result">AI result</string>
+    <string name="scan_ingredient">Active ingredient: %1$s</string>
+    <string name="scan_conf_high">High confidence</string>
+    <string name="scan_conf_medium">Medium confidence</string>
+    <string name="scan_conf_low">Low confidence</string>
+    <string name="scan_use">Use this medicine</string>
+    <string name="scan_again">Scan again</string>
+    <string name="scan_no_text">No text found. Hold the box closer, in good light.</string>
+    <string name="scan_not_found">AI couldn\'t identify a medicine. Try again or search by name.</string>
+    <string name="scan_permission">Camera access is needed to scan. You can still choose a photo or search by name.</string>
+    <string name="scan_open_settings">Settings</string>
+    <string name="scan_disclaimer">AI can make mistakes. Check that the name matches your box.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_reminders">Medicine reminders</string>
+    <string name="notif_channel_reminders_desc">Reminders at your dose times, with Taken / Not taken buttons</string>
+    <string name="notif_channel_updates">Dose updates</string>
+    <string name="notif_title">Time for %1$s</string>
+    <string name="notif_snooze">Snooze 10 min</string>
+    <string name="notif_undo">Undo</string>
+    <string name="notif_logged_taken">%1$s logged as taken</string>
+    <string name="notif_logged_missed">%1$s marked as not taken</string>
+    <string name="notif_snoozed">Snoozed until %1$s</string>
+    <string name="notif_missed_title">Missed: %1$s</string>
+    <string name="notif_missed_body">The %1$s dose wasn\'t marked within an hour, so it was logged as not taken.</string>
+    <string name="notif_took_it">I took it</string>
+    <string name="dose_saved_offline">Saved on your phone. It will sync when you\'re online.</string>
+    <string name="notif_permission_title">Turn on reminders?</string>
+    <string name="notif_permission_message">TYM needs notification permission to remind you at your dose times.</string>
+    <string name="notif_permission_allow">Allow</string>
+    <string name="notif_permission_later">Not now</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_subtitle">Your doses, day by day</string>
+    <string name="stat_adherence">Adherence</string>
+    <string name="stat_taken">Taken</string>
+    <string name="stat_missed">Missed</string>
+    <string name="legend_all_taken">All taken</string>
+    <string name="legend_missed">Missed a dose</string>
+    <string name="legend_partial">In progress</string>
+    <string name="history_day_empty">No doses planned on this day.</string>
+    <string name="history_day_summary">%1$d of %2$d doses taken</string>
+    <string name="status_not_logged">Not logged</string>
+    <string name="history_prev_month">Previous month</string>
+    <string name="history_next_month">Next month</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_edit">Edit profile</string>
+    <string name="profile_health">Health profile</string>
+    <string name="percent">%1$d%%</string>
+    <string name="profile_completion_a11y">Profile %1$d%% complete</string>
+    <string name="profile_completion_hint">Complete your profile so safety checks know more about you. Next: %1$s.</string>
+    <string name="profile_completion_done">Your profile is complete. Safety checks use all of it.</string>
+    <string name="missing_phone">phone number</string>
+    <string name="missing_gender">sex</string>
+    <string name="missing_birth">birth year</string>
+    <string name="missing_body">height and weight</string>
+    <string name="missing_conditions">chronic conditions</string>
+    <string name="missing_allergies">allergies</string>
+    <string name="missing_safety">turn on the safety profile</string>
+    <string name="row_conditions">Chronic conditions</string>
+    <string name="row_allergies">Drug allergies</string>
+    <string name="row_body">Height &amp; weight</string>
+    <string name="row_about">Sex &amp; age</string>
+    <string name="value_none">None</string>
+    <string name="value_not_set">Not set</string>
+    <string name="bmi">BMI %1$s</string>
+    <string name="safety_on_title">Safety profile is on</string>
+    <string name="safety_off_title">Safety profile is off</string>
+    <string name="safety_on_desc">New medicines are checked against your conditions and allergies.</string>
+    <string name="safety_off_desc">Turn on to check new medicines against your conditions and allergies.</string>
+    <string name="safety_turned_on">Safety profile turned on</string>
+    <string name="safety_turned_off">Safety profile turned off</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_on">On</string>
+    <string name="settings_off">Off</string>
+    <string name="settings_alarms">Exact reminder times</string>
+    <string name="settings_alarms_off">Allow</string>
+    <string name="field_height">Height</string>
+    <string name="field_weight">Weight</string>
+    <string name="error_height">Enter 50–250 cm</string>
+    <string name="error_weight">Enter 20–300 kg</string>
+    <string name="profile_saved">Profile saved</string>
+    <string name="error_email_in_use">This email may already be in use. Try another one.</string>
+    <string name="profile_local_note">Sex, birth year, height and weight are kept on this phone.</string>
+    <string name="app_version">Track Your Medicines (TYM) · v%1$s</string>
+</resources>
