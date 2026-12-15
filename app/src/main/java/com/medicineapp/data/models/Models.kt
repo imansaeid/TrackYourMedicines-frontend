@@ -92,7 +92,10 @@ data class AddMedicineResponse(
     val severity: String?,
     val description: String?,
     val allergy: String?,
-    val data: UserMedicine?
+    val data: UserMedicine?,
+    /** Some active ingredients have no verified (DDInter) interaction data */
+    val unverified: Boolean? = null,
+    @SerializedName("unverified_message") val unverifiedMessage: String? = null
 )
 
 // ─── Interactions ────────────────────────────────────
@@ -184,8 +187,8 @@ data class SafetyProfile(val active: Boolean)
 
 // ─── AI (Gemini) ─────────────────────────────────────
 data class IdentifyRequest(
-    @SerializedName("scanned_text") val scannedText: String,
-    val language: String = "en"
+    @SerializedName("scanned_text") val scannedText: String? = null,
+    @SerializedName("image_base64") val imageBase64: String? = null
 )
 
 data class IdentifyResponse(

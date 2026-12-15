@@ -18,6 +18,7 @@ class MedicineRepository(private val network: NetworkModule) {
 
     suspend fun interactionCount() = safeApiCall { api.getInteractionCount() }
 
-    suspend fun identify(text: String, language: String = "en") = safeApiCall { api.identifyMedicine(IdentifyRequest(text, language)) }
+    suspend fun identify(text: String? = null, imageBase64: String? = null) =
+        safeApiCall { api.identifyMedicine(IdentifyRequest(scannedText = text, imageBase64 = imageBase64)) }
     suspend fun aiSave(request: AiSaveRequest) = safeApiCall { api.aiSave(request) }
 }

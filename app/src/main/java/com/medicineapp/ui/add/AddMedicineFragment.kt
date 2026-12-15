@@ -178,6 +178,8 @@ class AddMedicineFragment : Fragment() {
         binding.progress.setProgressCompat(s.step + 1, true)
         binding.error.show(s.errorText ?: s.errorRes?.let(::getString))
         binding.btnContinue.setLoading(s.saving, if (s.step == 2) R.string.add_save else R.string.action_continue)
+        // Step 1: "Continue" stays grey until a medicine is chosen
+        binding.btnContinue.button.isEnabled = !s.saving && !(s.step == 0 && s.selected == null)
 
         // Step 1
         with(binding.stepFind) {

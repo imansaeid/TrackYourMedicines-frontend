@@ -45,6 +45,12 @@ class NetworkModule(private val prefs: AppPrefs, private val session: SessionMan
     private val client: OkHttpClient by lazy {
         OkHttpClient.Builder()
             .addInterceptor(AuthInterceptor(session) { _sessionExpired.tryEmit(Unit) })
+            // Tell the server the app language (en / tr / ar) so AI results come back in it
+            .addInterceptor { chain ->
+                val lang = prefs.language?.takeIf { it in com.medicineapp.util.LocaleHelper.supported }
+                    ?: com.medicineapp.util.LocaleHelper.current()
+                chain.proceed(chain.request().newBuilder().header("Accept-Language", lang).build())
+            }
             .apply {
                 if (BuildConfig.DEBUG) {
                     addInterceptor(HttpLoggingInterceptor().apply {
@@ -53,7 +59,7 @@ class NetworkModule(private val prefs: AppPrefs, private val session: SessionMan
                 }
             }
             .connectTimeout(15, TimeUnit.SECONDS)
-            .readTimeout(30, TimeUnit.SECONDS)
+            .readTimeout(60, TimeUnit.SECONDS) // AI search/scan can take a while when Gemini is busy
             .build()
     }
 

@@ -19,6 +19,7 @@
     <string name="loading">Loading…</string>
     <string name="error_network">Can\'t reach the server. Check your connection or the server address in Settings.</string>
     <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_ai_busy">We couldn\'t get the result right now. Please try again in a few seconds.</string>
     <string name="error_session_expired">Your session has expired. Please sign in again.</string>
 
     <!-- Navigation -->
@@ -64,7 +65,6 @@
     <string name="forgot_password_send">Send</string>
     <string name="forgot_password_sent">Reset link sent! Check your email.</string>
     <string name="select_country">Select Country</string>
-    <string name="action_cancel">Cancel</string>
     <string name="action_ok">OK</string>
 
     <!-- Validation -->
@@ -430,4 +430,6 @@
     <string name="error_email_in_use">This email may already be in use. Try another one.</string>
     <string name="profile_local_note">Sex, birth year, height and weight are kept on this phone.</string>
     <string name="app_version">Track Your Medicines (TYM) · v%1$s</string>
+    <string name="severity_unverified">No verified interaction data</string>
+    <string name="warn_step_unverified">Show this medicine to your pharmacist together with your other medicines.</string>
 </resources>

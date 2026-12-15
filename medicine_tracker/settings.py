@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-^ayo4v6-$_nvn(a)yf#uvo_o&!o!ey^5n4bm*8u_e%n)k_p)&#
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']  # dev: allow the phone on the LAN
 
 
 # Application definition

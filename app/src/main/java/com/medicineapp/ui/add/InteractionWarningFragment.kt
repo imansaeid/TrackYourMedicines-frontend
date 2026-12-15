@@ -83,7 +83,7 @@ class InteractionWarningFragment : Fragment() {
         val (bg, fg) = when (w.kind) {
             WarningKind.HIGH, WarningKind.ALLERGY -> R.color.high_bg to R.color.high_fg
             WarningKind.MEDIUM -> R.color.medium_bg to R.color.medium_fg
-            WarningKind.LOW -> R.color.low_bg to R.color.low_fg
+            WarningKind.LOW, WarningKind.UNVERIFIED -> R.color.low_bg to R.color.low_fg
         }
         val bgColor = ContextCompat.getColor(ctx, bg)
         val fgColor = ContextCompat.getColor(ctx, fg)
@@ -98,6 +98,7 @@ class InteractionWarningFragment : Fragment() {
                 WarningKind.MEDIUM -> R.string.severity_medium
                 WarningKind.LOW -> R.string.severity_low
                 WarningKind.ALLERGY -> R.string.severity_allergy
+                WarningKind.UNVERIFIED -> R.string.severity_unverified
             }
         )
         binding.title.setText(
@@ -111,7 +112,11 @@ class InteractionWarningFragment : Fragment() {
         )
 
         binding.newName.text = w.newName
-        if (w.kind == WarningKind.ALLERGY) {
+        binding.pairCard.isVisible = w.kind != WarningKind.UNVERIFIED
+        if (w.kind == WarningKind.UNVERIFIED) {
+            binding.description.text = w.description?.takeIf { it.isNotBlank() } ?: getString(R.string.severity_unverified)
+            binding.source.isVisible = false
+        } else if (w.kind == WarningKind.ALLERGY) {
             binding.otherLabel.setText(R.string.warn_your_allergy)
             binding.otherName.text = w.otherName ?: "—"
             binding.otherName.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_allergy, 0, 0, 0)
@@ -129,7 +134,8 @@ class InteractionWarningFragment : Fragment() {
         binding.steps.removeAllViews()
         val steps = buildList {
             add(R.string.warn_step1)
-            if (w.kind == WarningKind.ALLERGY) add(R.string.warn_step_allergy)
+            if (w.kind == WarningKind.UNVERIFIED) add(R.string.warn_step_unverified)
+            else if (w.kind == WarningKind.ALLERGY) add(R.string.warn_step_allergy)
             else {
                 if (w.blocking) add(R.string.warn_step2)
                 if (w.kind == WarningKind.HIGH) add(R.string.warn_step3_high)
