@@ -64,16 +64,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_md"
-            android:drawablePadding="@dimen/space_sm"
-            android:text="@string/edit_times_note"
-            android:textAppearance="@style/TextAppearance.MediTrack.BodySmall"
-            app:drawableStartCompat="@drawable/ic_info"
-            app:drawableTint="@color/text_tertiary" />
-
         <include
             android:id="@+id/error"
             layout="@layout/view_error_banner"

@@ -60,6 +60,11 @@
     <string name="forgot_password">Forgot password?</string>
     <string name="forgot_password_title">Reset Password</string>
     <string name="forgot_password_message">Please contact the app administrator to reset your password, or create a new account.</string>
+    <string name="forgot_password_enter_email">Enter your email address and we will send you a password reset link.</string>
+    <string name="forgot_password_send">Send</string>
+    <string name="forgot_password_sent">Reset link sent! Check your email.</string>
+    <string name="select_country">Select Country</string>
+    <string name="action_cancel">Cancel</string>
     <string name="action_ok">OK</string>
 
     <!-- Validation -->

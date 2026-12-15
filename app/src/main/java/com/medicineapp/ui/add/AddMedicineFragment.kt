@@ -154,6 +154,7 @@ class AddMedicineFragment : Fragment() {
     private fun pickTime(index: Int, current: LocalTime) {
         val picker = MaterialTimePicker.Builder()
             .setTimeFormat(TimeFormat.CLOCK_24H)
+            .setInputMode(MaterialTimePicker.INPUT_MODE_KEYBOARD)
             .setHour(current.hour)
             .setMinute(current.minute)
             .setTitleText(getString(R.string.dose_n, index + 1))

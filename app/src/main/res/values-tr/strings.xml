@@ -53,6 +53,11 @@
     <string name="forgot_password">Şifremi unuttum</string>
     <string name="forgot_password_title">Şifre Sıfırlama</string>
     <string name="forgot_password_message">Şifrenizi sıfırlamak için uygulama yöneticisiyle iletişime geçin veya yeni bir hesap oluşturun.</string>
+    <string name="forgot_password_enter_email">E-posta adresinizi girin, şifre sıfırlama bağlantısı göndereceğiz.</string>
+    <string name="forgot_password_send">Gönder</string>
+    <string name="forgot_password_sent">Bağlantı gönderildi! E-postanızı kontrol edin.</string>
+    <string name="select_country">Ülke Seç</string>
+    <string name="action_cancel">İptal</string>
     <string name="action_ok">Tamam</string>
 
     <string name="error_required">Bu alan zorunludur</string>

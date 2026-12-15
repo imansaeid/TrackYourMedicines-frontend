@@ -53,6 +53,11 @@
     <string name="forgot_password">نسيت كلمة المرور؟</string>
     <string name="forgot_password_title">إعادة تعيين كلمة المرور</string>
     <string name="forgot_password_message">تواصل مع مسؤول التطبيق لإعادة تعيين كلمة مرورك، أو أنشئ حسابًا جديدًا.</string>
+    <string name="forgot_password_enter_email">أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين كلمة المرور.</string>
+    <string name="forgot_password_send">إرسال</string>
+    <string name="forgot_password_sent">تم إرسال الرابط! تحقق من بريدك الإلكتروني.</string>
+    <string name="select_country">اختر الدولة</string>
+    <string name="action_cancel">إلغاء</string>
     <string name="action_ok">حسنًا</string>
 
     <string name="error_required">هذا الحقل مطلوب</string>

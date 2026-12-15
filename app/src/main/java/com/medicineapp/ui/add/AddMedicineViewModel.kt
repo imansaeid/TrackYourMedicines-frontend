@@ -14,7 +14,10 @@ import com.medicineapp.data.network.parse
 import com.medicineapp.domain.DoseInstruction
 import com.medicineapp.notifications.NotificationHelper
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -240,16 +243,21 @@ class AddMedicineViewModel : ViewModel() {
         val id = saved?.medicineId
         var scheduleFailed = id == null
         if (id != null) {
-            s.doses.sortedBy { it.time }.forEachIndexed { i, d ->
-                val r = medicines.addSchedule(
-                    AddScheduleRequest(id, "%02d:%02d:00".format(d.time.hour, d.time.minute), "daily", null)
-                )
-                if (r !is ApiResult.Success) scheduleFailed = true
-                NotificationHelper.scheduleReminder(
-                    ctx, id, med.name, "%02d:%02d".format(d.time.hour, d.time.minute),
-                    if (d.instruction == DoseInstruction.NONE) "" else ctx.getString(d.instruction.label), i
-                )
+            val results = coroutineScope {
+                s.doses.sortedBy { it.time }.mapIndexed { i, d ->
+                    async {
+                        val r = medicines.addSchedule(
+                            AddScheduleRequest(id, "%02d:%02d:00".format(d.time.hour, d.time.minute), "daily", null)
+                        )
+                        NotificationHelper.scheduleReminder(
+                            ctx, id, med.name, "%02d:%02d".format(d.time.hour, d.time.minute),
+                            if (d.instruction == DoseInstruction.NONE) "" else ctx.getString(d.instruction.label), i
+                        )
+                        r
+                    }
+                }.awaitAll()
             }
+            if (results.any { it !is ApiResult.Success }) scheduleFailed = true
         }
         val severity = response.severity?.trim()?.lowercase()
         val note = when {

@@ -14,6 +14,8 @@ data class LoginRequest(
     val password: String
 )
 
+data class ForgotPasswordRequest(val email: String)
+
 data class AuthResponse(
     val token: String?,
     @SerializedName("user_id") val userId: Int?,
@@ -181,7 +183,10 @@ data class SaveAllergiesResponse(
 data class SafetyProfile(val active: Boolean)
 
 // ─── AI (Gemini) ─────────────────────────────────────
-data class IdentifyRequest(@SerializedName("scanned_text") val scannedText: String)
+data class IdentifyRequest(
+    @SerializedName("scanned_text") val scannedText: String,
+    val language: String = "en"
+)
 
 data class IdentifyResponse(
     val standardName: String?,

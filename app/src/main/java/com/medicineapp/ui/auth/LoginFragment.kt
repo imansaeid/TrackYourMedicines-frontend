@@ -1,22 +1,29 @@
 package com.medicineapp.ui.auth
 
+import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
+import android.widget.EditText
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.medicineapp.R
+import com.medicineapp.MediTrackApp
+import com.medicineapp.data.models.ForgotPasswordRequest
 import com.medicineapp.databinding.FragmentLoginBinding
 import com.medicineapp.ui.common.ServerDialog
 import com.medicineapp.ui.common.setLoading
 import com.medicineapp.ui.common.show
 import com.medicineapp.util.LocaleHelper
+import com.medicineapp.util.Validators
 import com.medicineapp.util.collectWhileStarted
 import com.medicineapp.util.hideKeyboard
 import com.medicineapp.util.snack
+import kotlinx.coroutines.launch
 
 class LoginFragment : Fragment() {
 
@@ -40,11 +47,7 @@ class LoginFragment : Fragment() {
             ServerDialog.show(requireContext()) { snack(R.string.server_saved) }
         }
         binding.btnForgotPassword.setOnClickListener {
-            android.app.AlertDialog.Builder(requireContext())
-                .setTitle(R.string.forgot_password_title)
-                .setMessage(R.string.forgot_password_message)
-                .setPositiveButton(R.string.action_ok, null)
-                .show()
+            showForgotPasswordDialog()
         }
         binding.btnLanguage.text = LocaleHelper.current().uppercase()
         binding.btnLanguage.setOnClickListener {
@@ -61,6 +64,38 @@ class LoginFragment : Fragment() {
         }
         collectWhileStarted(viewModel.loggedIn) {
             findNavController().navigate(R.id.toHome)
+        }
+    }
+
+    private fun showForgotPasswordDialog() {
+        val emailInput = EditText(requireContext()).apply {
+            inputType = android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS or android.text.InputType.TYPE_CLASS_TEXT
+            hint = getString(R.string.field_email)
+            setText(binding.etEmail.text)
+            setPadding(48, 32, 48, 8)
+        }
+        val dialog = AlertDialog.Builder(requireContext())
+            .setTitle(R.string.forgot_password_title)
+            .setMessage(R.string.forgot_password_enter_email)
+            .setView(emailInput)
+            .setPositiveButton(R.string.forgot_password_send, null)
+            .setNegativeButton(R.string.action_cancel, null)
+            .create()
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            val email = emailInput.text.toString().trim()
+            if (!Validators.isEmail(email)) {
+                emailInput.error = getString(R.string.error_email)
+                return@setOnClickListener
+            }
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = false
+            viewLifecycleOwner.lifecycleScope.launch {
+                try {
+                    MediTrackApp.graph.network.api.forgotPassword(ForgotPasswordRequest(email))
+                } catch (_: Exception) {}
+                dialog.dismiss()
+                snack(R.string.forgot_password_sent)
+            }
         }
     }
 

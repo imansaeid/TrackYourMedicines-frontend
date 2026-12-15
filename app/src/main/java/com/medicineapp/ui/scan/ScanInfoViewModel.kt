@@ -9,6 +9,7 @@ import com.medicineapp.MediTrackApp
 import com.medicineapp.R
 import com.medicineapp.data.models.Medicine
 import com.medicineapp.data.network.ApiResult
+import com.medicineapp.util.LocaleHelper
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -52,7 +53,8 @@ class ScanInfoViewModel : ViewModel() {
 
     private suspend fun identify(text: String) {
         _state.value = ScanInfoState.Identifying
-        when (val r = repo.identify(text.take(1500))) {
+        val lang = when (LocaleHelper.current()) { "ar" -> "arabic"; "tr" -> "turkish"; else -> "english" }
+        when (val r = repo.identify(text.take(1500), lang)) {
             is ApiResult.Success -> {
                 val name = r.data.standardName?.trim()
                 if (name.isNullOrEmpty() || name.equals("unknown", true)) {

@@ -59,24 +59,18 @@ class ScanInfoFragment : Fragment() {
         binding.btnClose.setOnClickListener { findNavController().navigateUp() }
         binding.btnCapture.setOnClickListener { capture() }
         binding.btnGallery.setOnClickListener { pickImage.launch("image/*") }
-        binding.btnAgain.setOnClickListener {
-            binding.still.isVisible = false
-            vm.reset()
-        }
         binding.btnRetry.setOnClickListener {
             binding.still.isVisible = false
             vm.reset()
-        }
-        binding.btnAddToMedicines.setOnClickListener {
-            // Navigate back and open Add Medicine flow
-            findNavController().navigateUp()
-            (activity as? com.medicineapp.ui.MainActivity)?.openAddMedicine()
         }
 
         cameraStarted = false
         if (!hasCameraPermission()) cameraPermission.launch(Manifest.permission.CAMERA)
 
         collectWhileStarted(vm.state) { render(it) }
+
+        // dismiss any old sheet when user resets
+        childFragmentManager.setFragmentResultListener("scan_reset", viewLifecycleOwner) { _, _ -> }
     }
 
     private fun render(s: ScanInfoState) {
@@ -92,18 +86,25 @@ class ScanInfoFragment : Fragment() {
             ScanInfoState.Identifying -> b.workingText.setText(R.string.scan_identifying)
             is ScanInfoState.Found -> {
                 val m = s.medicine
-                b.resultName.text = listOfNotNull(m.name, m.strength).joinToString(" ")
-                b.resultStrength.isVisible = m.strength != null
-                b.resultStrength.text = m.strength
-
-                b.rowIngredient.isVisible = !m.activeIngredient.isNullOrBlank()
-                b.resultIngredient.text = m.activeIngredient
-
-                b.rowForm.isVisible = !m.form.isNullOrBlank()
-                b.resultForm.text = m.form?.replaceFirstChar { it.uppercase() }
-
-                b.rowDescription.isVisible = !m.description.isNullOrBlank()
-                b.resultDescription.text = m.description
+                val existingSheet = childFragmentManager.findFragmentByTag(ScanResultSheet.TAG)
+                if (existingSheet == null) {
+                    ScanResultSheet.newInstance(
+                        name = listOfNotNull(m.name, m.strength).joinToString(" "),
+                        strength = m.strength,
+                        form = m.form,
+                        ingredient = m.activeIngredient,
+                        description = m.description
+                    ).also { sheet ->
+                        sheet.onScanAgain = {
+                            binding.still.isVisible = false
+                            vm.reset()
+                        }
+                        sheet.onAddMedicine = {
+                            findNavController().navigateUp()
+                            (activity as? com.medicineapp.ui.MainActivity)?.openAddMedicine()
+                        }
+                    }.show(childFragmentManager, ScanResultSheet.TAG)
+                }
             }
             is ScanInfoState.Failed -> b.errorText.setText(s.messageRes)
             else -> Unit
