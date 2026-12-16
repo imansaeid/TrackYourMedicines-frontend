@@ -16,7 +16,6 @@
     <string name="loading">Yükleniyor…</string>
     <string name="error_network">Sunucuya ulaşılamıyor. Bağlantınızı veya Ayarlar\'daki sunucu adresini kontrol edin.</string>
     <string name="error_generic">Bir şeyler ters gitti. Lütfen tekrar deneyin.</string>
-    <string name="error_ai_busy">Sonucu şu anda alamadık. Lütfen birkaç saniye sonra tekrar deneyin.</string>
     <string name="error_session_expired">Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.</string>
 
     <string name="nav_home">Ana sayfa</string>
@@ -56,7 +55,19 @@
     <string name="forgot_password_message">Şifrenizi sıfırlamak için uygulama yöneticisiyle iletişime geçin veya yeni bir hesap oluşturun.</string>
     <string name="forgot_password_enter_email">E-posta adresinizi girin, şifre sıfırlama bağlantısı göndereceğiz.</string>
     <string name="forgot_password_send">Gönder</string>
-    <string name="forgot_password_sent">Bağlantı gönderildi! E-postanızı kontrol edin.</string>
+    <string name="forgot_password_sent">Kod gönderildi! E-postanızı kontrol edin.</string>
+    <string name="forgot_code_title">Doğrulama Kodunu Girin</string>
+    <string name="forgot_code_hint">6 haneli kod</string>
+    <string name="forgot_code_sent_to">%1$s adresine bir kod gönderdik</string>
+    <string name="forgot_code_invalid">Geçersiz veya süresi dolmuş kod</string>
+    <string name="forgot_resend">Kodu tekrar gönder</string>
+    <string name="forgot_new_password_title">Yeni Şifre Oluştur</string>
+    <string name="forgot_new_password_subtitle">Yeni şifreniz en az 8 karakter olmalıdır.</string>
+    <string name="forgot_reset_button">Şifreyi Sıfırla</string>
+    <string name="forgot_reset_success">Şifre başarıyla sıfırlandı!</string>
+    <string name="scan_composition_title">Bileşim (Prospektüs)</string>
+    <string name="scan_composition_show">📋 Bileşimi Göster</string>
+    <string name="scan_composition_hide">Bileşimi Gizle</string>
     <string name="select_country">Ülke Seç</string>
     <string name="action_ok">Tamam</string>
 
@@ -180,6 +191,8 @@
     <string name="scan_info_form">Form</string>
     <string name="scan_info_strength">Doz</string>
     <string name="scan_info_description">Açıklama</string>
+    <string name="scan_info_usage">Kullanım Alanları</string>
+    <string name="scan_info_how_to_use">Nasıl Kullanılır</string>
     <string name="scan_info_not_found">İlaç veritabanında bulunamadı</string>
     <string name="scan_info_add_to_my_medicines">İlaçlarıma Ekle</string>
     <string name="home_today">Bugün</string>
@@ -408,6 +421,4 @@
     <string name="error_email_in_use">Bu e-posta kullanımda olabilir. Başka birini deneyin.</string>
     <string name="profile_local_note">Cinsiyet, doğum yılı, boy ve kilo bu telefonda saklanır.</string>
     <string name="app_version">Track Your Medicines (TYM) · s%1$s</string>
-    <string name="severity_unverified">Doğrulanmış etkileşim verisi yok</string>
-    <string name="warn_step_unverified">Bu ilacı diğer ilaçlarınızla birlikte eczacınıza gösterin.</string>
 </resources>

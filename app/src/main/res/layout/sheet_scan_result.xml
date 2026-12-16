@@ -136,6 +136,116 @@
                 android:textAppearance="@style/TextAppearance.MediTrack.Body" />
         </LinearLayout>
 
+        <!-- Usage -->
+        <LinearLayout
+            android:id="@+id/rowUsage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/space_md"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="6dp"
+                android:text="@string/scan_info_usage"
+                android:textAppearance="@style/TextAppearance.MediTrack.Label"
+                android:textColor="@color/text_secondary"
+                app:drawableStartCompat="@drawable/ic_check"
+                app:drawableTint="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/tvUsage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:lineSpacingMultiplier="1.4"
+                android:textAppearance="@style/TextAppearance.MediTrack.Body" />
+        </LinearLayout>
+
+        <!-- How to use -->
+        <LinearLayout
+            android:id="@+id/rowHowToUse"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/space_md"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="6dp"
+                android:text="@string/scan_info_how_to_use"
+                android:textAppearance="@style/TextAppearance.MediTrack.Label"
+                android:textColor="@color/text_secondary"
+                app:drawableStartCompat="@drawable/ic_clock"
+                app:drawableTint="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/tvHowToUse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:lineSpacingMultiplier="1.4"
+                android:textAppearance="@style/TextAppearance.MediTrack.Body" />
+        </LinearLayout>
+
+        <!-- Composition (prospectus) — collapsed by default -->
+        <LinearLayout
+            android:id="@+id/rowComposition"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/space_sm"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <com.google.android.material.divider.MaterialDivider
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginBottom="@dimen/space_sm" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_drop"
+                    app:tint="@color/text_secondary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/scan_composition_title"
+                    android:textAppearance="@style/TextAppearance.MediTrack.Label"
+                    android:textColor="@color/text_secondary" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvComposition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:lineSpacingMultiplier="1.4"
+                android:textAppearance="@style/TextAppearance.MediTrack.Body" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnComposition"
+            style="@style/Widget.MediTrack.Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:layout_marginBottom="@dimen/space_sm"
+            android:text="@string/scan_composition_show"
+            android:visibility="gone" />
+
         <!-- Buttons -->
         <LinearLayout
             android:layout_width="match_parent"

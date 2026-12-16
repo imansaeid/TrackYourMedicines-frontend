@@ -15,6 +15,13 @@ data class LoginRequest(
 )
 
 data class ForgotPasswordRequest(val email: String)
+data class VerifyCodeRequest(val email: String, val code: String)
+data class ResetPasswordRequest(
+    val email: String,
+    val code: String,
+    @SerializedName("new_password") val newPassword: String,
+    @SerializedName("password_confirm") val passwordConfirm: String
+)
 
 data class AuthResponse(
     val token: String?,
@@ -92,10 +99,7 @@ data class AddMedicineResponse(
     val severity: String?,
     val description: String?,
     val allergy: String?,
-    val data: UserMedicine?,
-    /** Some active ingredients have no verified (DDInter) interaction data */
-    val unverified: Boolean? = null,
-    @SerializedName("unverified_message") val unverifiedMessage: String? = null
+    val data: UserMedicine?
 )
 
 // ─── Interactions ────────────────────────────────────
@@ -187,8 +191,8 @@ data class SafetyProfile(val active: Boolean)
 
 // ─── AI (Gemini) ─────────────────────────────────────
 data class IdentifyRequest(
-    @SerializedName("scanned_text") val scannedText: String? = null,
-    @SerializedName("image_base64") val imageBase64: String? = null
+    @SerializedName("scanned_text") val scannedText: String,
+    val language: String = "en"
 )
 
 data class IdentifyResponse(
@@ -197,6 +201,9 @@ data class IdentifyResponse(
     val strength: String?,
     val form: String?,
     val description: String?,
+    val usage: String?,
+    @SerializedName("how_to_use") val howToUse: String?,
+    val composition: String?,
     val confidence: String?
 )
 

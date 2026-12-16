@@ -24,6 +24,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.snackbar.Snackbar
+import com.google.mlkit.vision.common.InputImage
 import com.medicineapp.R
 import com.medicineapp.databinding.FragmentScanInfoBinding
 import com.medicineapp.util.collectWhileStarted
@@ -43,12 +44,10 @@ class ScanInfoFragment : Fragment() {
 
     private val pickImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         if (uri == null) return@registerForActivityResult
-        val bitmap = runCatching {
-            requireContext().contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it) }
-        }.getOrNull() ?: return@registerForActivityResult
-        binding.still.setImageBitmap(bitmap)
+        val image = runCatching { InputImage.fromFilePath(requireContext(), uri) }.getOrNull() ?: return@registerForActivityResult
+        binding.still.setImageURI(uri)
         binding.still.isVisible = true
-        vm.processBitmap(bitmap)
+        vm.process(image)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -90,11 +89,15 @@ class ScanInfoFragment : Fragment() {
                 val existingSheet = childFragmentManager.findFragmentByTag(ScanResultSheet.TAG)
                 if (existingSheet == null) {
                     ScanResultSheet.newInstance(
+                        catalogId = m.catalogId,
                         name = listOfNotNull(m.name, m.strength).joinToString(" "),
                         strength = m.strength,
                         form = m.form,
                         ingredient = m.activeIngredient,
-                        description = m.description
+                        description = m.description,
+                        usage = m.usage,
+                        howToUse = m.howToUse,
+                        composition = m.composition
                     ).also { sheet ->
                         sheet.onScanAgain = {
                             binding.still.isVisible = false
@@ -150,7 +153,7 @@ class ScanInfoFragment : Fragment() {
                 proxy.close()
                 b.still.setImageBitmap(bitmap)
                 b.still.isVisible = true
-                vm.processBitmap(bitmap)
+                vm.process(InputImage.fromBitmap(bitmap, 0))
             }
             override fun onError(exception: ImageCaptureException) {
                 _binding?.btnCapture?.isEnabled = true

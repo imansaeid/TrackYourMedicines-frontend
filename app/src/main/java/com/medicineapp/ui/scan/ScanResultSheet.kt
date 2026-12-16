@@ -16,7 +16,7 @@ class ScanResultSheet : BottomSheetDialogFragment() {
     private val b get() = _b!!
 
     var onScanAgain: (() -> Unit)? = null
-    var onAddMedicine: (() -> Unit)? = null
+    var onAddMedicine: ((catalogId: Int) -> Unit)? = null
 
     override fun getTheme() = R.style.ThemeOverlay_MediTrack_BottomSheet
 
@@ -27,11 +27,15 @@ class ScanResultSheet : BottomSheetDialogFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val args = requireArguments()
+        val catalogId = args.getInt(ARG_CATALOG_ID)
         val name = args.getString(ARG_NAME).orEmpty()
         val strength = args.getString(ARG_STRENGTH)
         val form = args.getString(ARG_FORM)
         val ingredient = args.getString(ARG_INGREDIENT)
         val description = args.getString(ARG_DESC)
+        val usage = args.getString(ARG_USAGE)
+        val howToUse = args.getString(ARG_HOW_TO_USE)
+        val composition = args.getString(ARG_COMPOSITION)
 
         b.tvName.text = name
         b.tvMedicineEmoji.text = formToEmoji(form)
@@ -48,8 +52,24 @@ class ScanResultSheet : BottomSheetDialogFragment() {
         b.rowDescription.isVisible = !description.isNullOrBlank()
         b.tvDescription.text = description
 
+        b.rowUsage.isVisible = !usage.isNullOrBlank()
+        b.tvUsage.text = usage
+
+        b.rowHowToUse.isVisible = !howToUse.isNullOrBlank()
+        b.tvHowToUse.text = howToUse
+
+        if (!composition.isNullOrBlank()) {
+            b.tvComposition.text = composition
+            b.btnComposition.visibility = android.view.View.VISIBLE
+            b.btnComposition.setOnClickListener {
+                val showing = b.rowComposition.visibility == android.view.View.VISIBLE
+                b.rowComposition.visibility = if (showing) android.view.View.GONE else android.view.View.VISIBLE
+                b.btnComposition.setText(if (showing) R.string.scan_composition_show else R.string.scan_composition_hide)
+            }
+        }
+
         b.btnScanAgain.setOnClickListener { dismiss(); onScanAgain?.invoke() }
-        b.btnAddMedicine.setOnClickListener { dismiss(); onAddMedicine?.invoke() }
+        b.btnAddMedicine.setOnClickListener { dismiss(); onAddMedicine?.invoke(catalogId) }
     }
 
     private fun formToEmoji(form: String?): String = when {
@@ -71,22 +91,31 @@ class ScanResultSheet : BottomSheetDialogFragment() {
 
     companion object {
         const val TAG = "scan_result"
+        private const val ARG_CATALOG_ID = "catalog_id"
         private const val ARG_NAME = "name"
         private const val ARG_STRENGTH = "strength"
         private const val ARG_FORM = "form"
         private const val ARG_INGREDIENT = "ingredient"
         private const val ARG_DESC = "desc"
+        private const val ARG_USAGE = "usage"
+        private const val ARG_HOW_TO_USE = "how_to_use"
+        private const val ARG_COMPOSITION = "composition"
 
         fun newInstance(
-            name: String, strength: String?, form: String?,
-            ingredient: String?, description: String?
+            catalogId: Int, name: String, strength: String?, form: String?,
+            ingredient: String?, description: String?, usage: String?, howToUse: String?,
+            composition: String? = null
         ) = ScanResultSheet().apply {
             arguments = bundleOf(
+                ARG_CATALOG_ID to catalogId,
                 ARG_NAME to name,
                 ARG_STRENGTH to strength,
                 ARG_FORM to form,
                 ARG_INGREDIENT to ingredient,
-                ARG_DESC to description
+                ARG_DESC to description,
+                ARG_USAGE to usage,
+                ARG_HOW_TO_USE to howToUse,
+                ARG_COMPOSITION to composition
             )
         }
     }

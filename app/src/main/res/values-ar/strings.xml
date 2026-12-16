@@ -16,7 +16,6 @@
     <string name="loading">جارٍ التحميل…</string>
     <string name="error_network">تعذّر الوصول إلى الخادم. تحقّق من الاتصال أو من عنوان الخادم في الإعدادات.</string>
     <string name="error_generic">حدث خطأ ما. حاول مرة أخرى.</string>
-    <string name="error_ai_busy">لم نتمكن من جلب النتيجة الآن. حاول مرة أخرى بعد ثوانٍ قليلة.</string>
     <string name="error_session_expired">انتهت جلستك. سجّل الدخول مرة أخرى.</string>
 
     <string name="nav_home">الرئيسية</string>
@@ -56,7 +55,19 @@
     <string name="forgot_password_message">تواصل مع مسؤول التطبيق لإعادة تعيين كلمة مرورك، أو أنشئ حسابًا جديدًا.</string>
     <string name="forgot_password_enter_email">أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين كلمة المرور.</string>
     <string name="forgot_password_send">إرسال</string>
-    <string name="forgot_password_sent">تم إرسال الرابط! تحقق من بريدك الإلكتروني.</string>
+    <string name="forgot_password_sent">تم إرسال الرمز! تحقق من بريدك الإلكتروني.</string>
+    <string name="forgot_code_title">أدخل رمز التحقق</string>
+    <string name="forgot_code_hint">رمز مكوّن من 6 أرقام</string>
+    <string name="forgot_code_sent_to">أرسلنا رمزًا إلى %1$s</string>
+    <string name="forgot_code_invalid">رمز غير صحيح أو منتهي الصلاحية</string>
+    <string name="forgot_resend">إعادة إرسال الرمز</string>
+    <string name="forgot_new_password_title">إنشاء كلمة مرور جديدة</string>
+    <string name="forgot_new_password_subtitle">يجب أن تتكون كلمة المرور الجديدة من 8 أحرف على الأقل.</string>
+    <string name="forgot_reset_button">إعادة تعيين كلمة المرور</string>
+    <string name="forgot_reset_success">تم إعادة تعيين كلمة المرور بنجاح!</string>
+    <string name="scan_composition_title">التركيبة (البروسبكتوس)</string>
+    <string name="scan_composition_show">📋 عرض التركيبة</string>
+    <string name="scan_composition_hide">إخفاء التركيبة</string>
     <string name="select_country">اختر الدولة</string>
     <string name="action_ok">حسنًا</string>
 
@@ -188,6 +199,8 @@
     <string name="scan_info_form">الشكل</string>
     <string name="scan_info_strength">التركيز</string>
     <string name="scan_info_description">الوصف</string>
+    <string name="scan_info_usage">الاستخدامات</string>
+    <string name="scan_info_how_to_use">طريقة الاستخدام</string>
     <string name="scan_info_not_found">الدواء غير موجود في قاعدة البيانات</string>
     <string name="scan_info_add_to_my_medicines">إضافة إلى أدويتي</string>
     <string name="home_today">اليوم</string>
@@ -432,6 +445,4 @@
     <string name="error_email_in_use">قد يكون هذا البريد مستخدمًا. جرّب بريدًا آخر.</string>
     <string name="profile_local_note">الجنس وسنة الميلاد والطول والوزن محفوظة على هذا الهاتف.</string>
     <string name="app_version">Track Your Medicines (TYM) · الإصدار %1$s</string>
-    <string name="severity_unverified">لا توجد بيانات تضارب موثّقة</string>
-    <string name="warn_step_unverified">اعرض هذا الدواء على الصيدلي مع أدويتك الأخرى.</string>
 </resources>
