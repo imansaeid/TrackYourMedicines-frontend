@@ -27,7 +27,7 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalTime
 
-enum class WarningKind { HIGH, MEDIUM, LOW, ALLERGY, UNVERIFIED }
+enum class WarningKind { HIGH, MEDIUM, LOW, ALLERGY }
 
 /** What the warning screen shows. [blocking] = the medicine is NOT added yet and needs "Add anyway". */
 data class SafetyWarning(
@@ -102,31 +102,21 @@ class AddMedicineViewModel : ViewModel() {
     // ── Step 1: find ─────────────────────────────────
     fun setQuery(q: String) {
         if (q == _state.value.query) return
-        _state.update { it.copy(query = q, errorRes = null, errorText = null) }   // old red message goes away when typing
+        _state.update { it.copy(query = q) }
         searchJob?.cancel()
-        if (q.trim().length < 3) { // shorter text = too many vague AI searches
+        if (q.trim().length < 2) {
             _state.update { it.copy(searching = false, results = emptyList(), searched = false) }
             return
         }
         searchJob = viewModelScope.launch {
-            delay(700) // debounce while typing (each search asks Gemini)
+            delay(350) // debounce while typing
             _state.update { it.copy(searching = true) }
-            var res0 = medicines.search(q.trim())
-            // AI service busy (503): quietly try again while the loading bar keeps running
-            repeat(2) { attempt ->
-                if (res0 is ApiResult.Error && (res0 as ApiResult.Error).code == 503) {
-                    delay(2000L * (attempt + 1))
-                    res0 = medicines.search(q.trim())
-                }
-            }
-            val r = res0
+            val r = medicines.search(q.trim())
             _state.update {
                 when (r) {
-                    is ApiResult.Success -> it.copy(searching = false, searched = true, errorRes = null, errorText = null,
-                        results = r.data.distinctBy { m -> m.catalogId })
+                    is ApiResult.Success -> it.copy(searching = false, searched = true, results = r.data.distinctBy { m -> m.catalogId })
                     is ApiResult.NetworkError -> it.copy(searching = false, errorRes = R.string.error_network)
-                    is ApiResult.Error -> if (r.code == 503) it.copy(searching = false, errorRes = R.string.error_ai_busy)
-                        else it.copy(searching = false, searched = true, results = emptyList())
+                    else -> it.copy(searching = false, searched = true, results = emptyList())
                 }
             }
         }
@@ -171,7 +161,6 @@ class AddMedicineViewModel : ViewModel() {
     /** Returns false when the current step is not valid (error is put in state). */
     fun next() {
         val s = _state.value
-        if (s.step == 0 && s.selected == null) return   // button is greyed out until a medicine is picked: no red message
         val error = when (s.step) {
             0 -> if (s.selected == null) R.string.error_select_medicine else null
             1 -> if (!s.permanent && (s.days == null || s.days!! !in 1..365)) R.string.error_days else null
@@ -276,14 +265,7 @@ class AddMedicineViewModel : ViewModel() {
             response.warning == true && severity == "medium" -> WarningKind.MEDIUM
             response.warning == true && severity == "low" -> WarningKind.LOW
             response.allergy != null -> WarningKind.ALLERGY
-            response.unverified == true -> WarningKind.UNVERIFIED
             else -> null
-        }
-        // Never let "no interaction found" hide ingredients we could not check
-        val extra = response.unverifiedMessage?.takeIf { response.unverified == true && note != WarningKind.UNVERIFIED }
-        val noteDescription = when (note) {
-            WarningKind.UNVERIFIED -> response.unverifiedMessage
-            else -> listOfNotNull(response.description?.takeIf { it.isNotBlank() }, extra).joinToString("\n\n").ifBlank { null }
         }
         val message = when {
             scheduleFailed -> ctx.getString(R.string.schedule_failed)
@@ -294,7 +276,7 @@ class AddMedicineViewModel : ViewModel() {
             // Added, but show the user a non-blocking safety note first
             _state.update {
                 it.copy(saving = false, warning = SafetyWarning(
-                    note, med.name, response.allergy ?: conflictingMedicine(med), noteDescription, blocking = false
+                    note, med.name, response.allergy ?: conflictingMedicine(med), response.description, blocking = false
                 ), pendingMessage = message)
             }
             _events.send(AddEvent.ShowWarning)

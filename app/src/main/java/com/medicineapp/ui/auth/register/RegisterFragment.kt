@@ -13,7 +13,11 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import com.medicineapp.ui.common.COUNTRIES
 import com.medicineapp.ui.common.HealthChipPicker
+import com.medicineapp.ui.common.showCountryPicker
+import com.medicineapp.util.CountryDto
+import com.medicineapp.util.PhoneMaskWatcher
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
@@ -35,6 +39,7 @@ class RegisterFragment : Fragment() {
     private val vm: RegisterViewModel by viewModels()
 
     private val totalSteps = 4
+    private lateinit var phoneMask: PhoneMaskWatcher
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentRegisterBinding.inflate(inflater, container, false)
@@ -111,11 +116,29 @@ class RegisterFragment : Fragment() {
 
     // ── Step 1: account ───────────────────────────────
     private fun setupAccountStep() = with(binding.step1) {
-        etName.setText(vm.name); etEmail.setText(vm.email); etPhone.setText(vm.phone)
+        phoneMask = PhoneMaskWatcher(etPhone)
+        etPhone.addTextChangedListener(phoneMask)
+        val defaultCountry = COUNTRIES.firstOrNull { it.dialCode == vm.phoneDialCode } ?: COUNTRIES[18]
+        phoneMask.setCountry(defaultCountry)
+        etPhone.hint = ""
+        updateCountryButton(defaultCountry)
+        btnCountryCode.setOnClickListener {
+            showCountryPicker(requireContext()) { country ->
+                vm.phoneDialCode = country.dialCode
+                phoneMask.setCountry(country)
+                etPhone.hint = ""
+                updateCountryButton(country)
+            }
+        }
+        etName.setText(vm.name); etEmail.setText(vm.email)
         etPassword.setText(vm.password); etConfirm.setText(vm.confirm)
         etName.doAfterTextChanged { vm.name = it.toString(); nameLayout.error = null }
         etEmail.doAfterTextChanged { vm.email = it.toString(); emailLayout.error = null }
-        etPhone.doAfterTextChanged { vm.phone = it.toString(); phoneLayout.error = null }
+        etPhone.doAfterTextChanged {
+            val digits = phoneMask.digits()
+            vm.phone = if (digits.isBlank()) "" else "${vm.phoneDialCode}$digits"
+            phoneLayout.error = null
+        }
         updatePasswordRules(vm.password)
         etPassword.doAfterTextChanged {
             vm.password = it.toString()
@@ -126,6 +149,10 @@ class RegisterFragment : Fragment() {
         etConfirm.setOnEditorActionListener { v, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) { v.hideKeyboard(); vm.next(); true } else false
         }
+    }
+
+    private fun updateCountryButton(country: CountryDto) {
+        binding.step1.btnCountryCode.text = "${country.flag} ${country.dialCode}"
     }
 
     private fun updatePasswordRules(password: String) = with(binding.step1) {

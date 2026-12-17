@@ -26,6 +26,7 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.navGraphViewModels
 import com.google.android.material.snackbar.Snackbar
+import com.google.mlkit.vision.common.InputImage
 import com.medicineapp.R
 import com.medicineapp.databinding.FragmentScanBinding
 import com.medicineapp.ui.common.setLoading
@@ -48,12 +49,10 @@ class ScanFragment : Fragment() {
 
     private val pickImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         if (uri == null) return@registerForActivityResult
-        val bitmap = runCatching {
-            requireContext().contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it) }
-        }.getOrNull() ?: return@registerForActivityResult
-        binding.still.setImageBitmap(bitmap)
+        val image = runCatching { InputImage.fromFilePath(requireContext(), uri) }.getOrNull() ?: return@registerForActivityResult
+        binding.still.setImageURI(uri)
         binding.still.isVisible = true
-        vm.processBitmap(bitmap)
+        vm.process(image)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -164,7 +163,7 @@ class ScanFragment : Fragment() {
                 proxy.close()
                 b.still.setImageBitmap(bitmap)
                 b.still.isVisible = true
-                vm.processBitmap(bitmap)
+                vm.process(InputImage.fromBitmap(bitmap, 0))
             }
 
             override fun onError(exception: ImageCaptureException) {

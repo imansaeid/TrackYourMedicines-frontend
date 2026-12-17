@@ -17,8 +17,14 @@ interface ApiService {
     @POST("api/login/")
     suspend fun login(@Body body: LoginRequest): Response<AuthResponse>
 
-    @POST("api/forgot-password/")
+    @POST("api/password/forgot/")
     suspend fun forgotPassword(@Body body: ForgotPasswordRequest): Response<GenericResponse>
+
+    @POST("api/password/verify/")
+    suspend fun verifyCode(@Body body: VerifyCodeRequest): Response<GenericResponse>
+
+    @POST("api/password/reset/")
+    suspend fun resetPassword(@Body body: ResetPasswordRequest): Response<GenericResponse>
 
     @PUT("api/profile/update/")
     suspend fun updateProfile(@Body body: UpdateProfileRequest): Response<GenericResponse>

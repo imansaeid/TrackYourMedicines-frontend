@@ -51,7 +51,7 @@ class RegisterViewModel : ViewModel() {
     private val graph = MediTrackApp.graph
 
     // ── Form data ──
-    var name = ""; var email = ""; var phone = ""; var password = ""; var confirm = ""
+    var name = ""; var email = ""; var phone = ""; var phoneDialCode = "+90"; var password = ""; var confirm = ""
     var gender = ""          // "female" | "male"
     var birthYear = 0
     val conditions = linkedSetOf<String>()

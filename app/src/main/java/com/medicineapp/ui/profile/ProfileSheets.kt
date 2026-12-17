@@ -1,6 +1,5 @@
 package com.medicineapp.ui.profile
 
-import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,32 +11,18 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.medicineapp.R
 import com.medicineapp.databinding.SheetEditHealthListBinding
 import com.medicineapp.databinding.SheetEditPersonalBinding
+import com.medicineapp.ui.common.COUNTRIES
 import com.medicineapp.ui.common.HealthChipPicker
+import com.medicineapp.ui.common.countryForPhone
 import com.medicineapp.ui.common.setLoading
 import com.medicineapp.ui.common.show
+import com.medicineapp.ui.common.showCountryPicker
 import com.medicineapp.util.HealthOptions
+import com.medicineapp.util.PhoneMaskWatcher
 import com.medicineapp.util.Validators
 import com.medicineapp.util.collectWhileStarted
 import com.medicineapp.util.hideKeyboard
 
-private data class Country(val flag: String, val name: String, val dial: String)
-private val COUNTRIES = listOf(
-    Country("🇸🇦", "السعودية", "+966"), Country("🇦🇪", "الإمارات", "+971"),
-    Country("🇶🇦", "قطر", "+974"), Country("🇰🇼", "الكويت", "+965"),
-    Country("🇧🇭", "البحرين", "+973"), Country("🇴🇲", "عُمان", "+968"),
-    Country("🇾🇪", "اليمن", "+967"), Country("🇯🇴", "الأردن", "+962"),
-    Country("🇸🇾", "سوريا", "+963"), Country("🇱🇧", "لبنان", "+961"),
-    Country("🇮🇶", "العراق", "+964"), Country("🇪🇬", "مصر", "+20"),
-    Country("🇲🇦", "المغرب", "+212"), Country("🇩🇿", "الجزائر", "+213"),
-    Country("🇹🇳", "تونس", "+216"), Country("🇱🇾", "ليبيا", "+218"),
-    Country("🇸🇩", "السودان", "+249"), Country("🇵🇸", "فلسطين", "+970"),
-    Country("🇹🇷", "تركيا", "+90"), Country("🇺🇸", "أمريكا", "+1"),
-    Country("🇬🇧", "بريطانيا", "+44"), Country("🇩🇪", "ألمانيا", "+49"),
-    Country("🇫🇷", "فرنسا", "+33"), Country("🇷🇺", "روسيا", "+7"),
-    Country("🇮🇳", "الهند", "+91"), Country("🇵🇰", "باكستان", "+92"),
-    Country("🇮🇩", "إندونيسيا", "+62"), Country("🇧🇩", "بنغلاديش", "+880"),
-    Country("🇨🇳", "الصين", "+86"), Country("🇯🇵", "اليابان", "+81")
-)
 
 /** Name, email, phone, sex, birth year, height and weight. */
 class EditPersonalSheet : BottomSheetDialogFragment() {
@@ -46,7 +31,8 @@ class EditPersonalSheet : BottomSheetDialogFragment() {
     private val vm: ProfileViewModel by viewModels({ requireParentFragment() })
     private var startCount = -1
     private var birthYear = 0
-    private var selectedCountry = COUNTRIES[0]
+    private var selectedCountry = COUNTRIES[18] // Turkey default
+    private lateinit var phoneMask: PhoneMaskWatcher
 
     override fun getTheme() = R.style.ThemeOverlay_MediTrack_BottomSheet
 
@@ -61,14 +47,18 @@ class EditPersonalSheet : BottomSheetDialogFragment() {
         startCount = s.savedCount
         b.etName.setText(s.name)
         b.etEmail.setText(s.email)
+        phoneMask = PhoneMaskWatcher(b.etPhone)
+        b.etPhone.addTextChangedListener(phoneMask)
         val existingPhone = s.phone.orEmpty()
-        val matchedCountry = COUNTRIES.firstOrNull { existingPhone.startsWith(it.dial) }
+        val matchedCountry = countryForPhone(existingPhone)
         if (matchedCountry != null) {
             selectedCountry = matchedCountry
-            b.etPhone.setText(existingPhone.removePrefix(matchedCountry.dial).trimStart())
+            b.etPhone.setText(existingPhone.removePrefix(matchedCountry.dialCode).trimStart())
         } else {
             b.etPhone.setText(existingPhone)
         }
+        phoneMask.setCountry(selectedCountry)
+        b.etPhone.hint = ""
         updateCountryButton()
         b.btnCountryCode.setOnClickListener { showCountryPicker() }
         when (s.gender) {
@@ -99,13 +89,13 @@ class EditPersonalSheet : BottomSheetDialogFragment() {
         b.root.hideKeyboard()
         val name = b.etName.text.toString()
         val email = b.etEmail.text.toString()
-        val localNumber = b.etPhone.text.toString().trimStart('0')
-        val phone = if (localNumber.isBlank()) "" else "${selectedCountry.dial}$localNumber"
+        val digits = phoneMask.digits()
+        val phone = if (digits.isBlank()) "" else "${selectedCountry.dialCode}$digits"
         val height = b.etHeight.text.toString().toIntOrNull() ?: 0
         val weight = b.etWeight.text.toString().replace(',', '.').toFloatOrNull() ?: 0f
         b.nameLayout.error = if (name.isBlank()) getString(R.string.error_required) else null
         b.emailLayout.error = if (!Validators.isEmail(email)) getString(R.string.error_email) else null
-        b.phoneLayout.error = if (!Validators.isPhoneOrEmpty(phone)) getString(R.string.error_phone) else null
+        b.phoneLayout.error = if (!phoneMask.isEmpty() && !phoneMask.isComplete()) getString(R.string.error_phone) else null
         b.heightLayout.error = if (b.etHeight.text.isNullOrBlank() || height in 50..250) null else getString(R.string.error_height)
         b.weightLayout.error = if (b.etWeight.text.isNullOrBlank() || weight in 20f..300f) null else getString(R.string.error_weight)
         if (listOf(b.nameLayout, b.emailLayout, b.phoneLayout, b.heightLayout, b.weightLayout).any { it.error != null }) return
@@ -114,19 +104,16 @@ class EditPersonalSheet : BottomSheetDialogFragment() {
     }
 
     private fun updateCountryButton() {
-        b.btnCountryCode.text = "${selectedCountry.flag} ${selectedCountry.dial}"
+        b.btnCountryCode.text = "${selectedCountry.flag} ${selectedCountry.dialCode}"
     }
 
     private fun showCountryPicker() {
-        val items = COUNTRIES.map { "${it.flag} ${it.name} (${it.dial})" }.toTypedArray()
-        val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, items)
-        AlertDialog.Builder(requireContext())
-            .setTitle(R.string.select_country)
-            .setAdapter(adapter) { _, pos ->
-                selectedCountry = COUNTRIES[pos]
-                updateCountryButton()
-            }
-            .show()
+        showCountryPicker(requireContext()) { country ->
+            selectedCountry = country
+            phoneMask.setCountry(country)
+            b.etPhone.hint = ""
+            updateCountryButton()
+        }
     }
 
     override fun onDestroyView() { super.onDestroyView(); _b = null }

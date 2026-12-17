@@ -1,9 +1,10 @@
 package com.medicineapp.ui.add
 
-import android.graphics.Bitmap
-import android.util.Base64
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.medicineapp.MediTrackApp
 import com.medicineapp.R
 import com.medicineapp.data.models.AiSaveRequest
@@ -13,7 +14,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
-import java.io.ByteArrayOutputStream
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlin.coroutines.resume
 
 sealed interface ScanState {
     data object Ready : ScanState
@@ -37,6 +39,7 @@ data class ScannedMedicine(val catalogId: Int, val name: String, val ingredient:
  */
 class ScanViewModel : ViewModel() {
     private val repo = MediTrackApp.graph.medicineRepository
+    private val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
 
     private val _state = MutableStateFlow<ScanState>(ScanState.Ready)
     val state: StateFlow<ScanState> = _state
@@ -45,39 +48,28 @@ class ScanViewModel : ViewModel() {
 
     fun reset() { _state.value = ScanState.Ready }
 
-    fun processBitmap(bitmap: Bitmap) {
+    fun process(image: InputImage) {
         _state.value = ScanState.Reading
         viewModelScope.launch {
-            val base64 = bitmapToBase64(bitmap)
-            val text = com.medicineapp.util.OcrHelper.readText(bitmap)   // backup if the AI is busy
-            identify(base64, text)
-        }
-    }
-
-    private fun bitmapToBase64(bitmap: Bitmap): String {
-        // A full camera photo is 3-5 MB; 1280 px is plenty for reading a box and is much faster for the AI
-        val maxSide = 1280
-        val scale = maxSide.toFloat() / maxOf(bitmap.width, bitmap.height)
-        val small = if (scale < 1f)
-            Bitmap.createScaledBitmap(bitmap, (bitmap.width * scale).toInt(), (bitmap.height * scale).toInt(), true)
-        else bitmap
-        val out = ByteArrayOutputStream()
-        small.compress(Bitmap.CompressFormat.JPEG, 85, out)
-        return Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
-    }
-
-    private suspend fun identify(imageBase64: String, scannedText: String? = null) {
-        _state.value = ScanState.Identifying
-        // AI service busy (503): quietly try again, the user just keeps seeing "identifying..."
-        var res0 = repo.identify(text = scannedText, imageBase64 = imageBase64)
-        repeat(2) { attempt ->
-            if (res0 is ApiResult.Error && (res0 as ApiResult.Error).code == 503) {
-                kotlinx.coroutines.delay(2000L * (attempt + 1))
-                res0 = repo.identify(text = scannedText, imageBase64 = imageBase64)
+            val text = recognize(image)?.trim().orEmpty()
+            if (text.length < 3) {
+                _state.value = ScanState.Failed(R.string.scan_no_text)
+                return@launch
             }
+            identify(text)
         }
-        val r = res0
-        when (r) {
+    }
+
+    private suspend fun recognize(image: InputImage): String? = suspendCancellableCoroutine { cont ->
+        recognizer.process(image)
+            .addOnSuccessListener { cont.resume(it.text) }
+            .addOnFailureListener { cont.resume(null) }
+    }
+
+    private suspend fun identify(text: String) {
+        _state.value = ScanState.Identifying
+        // Gemini only needs the readable part; keep the request small
+        when (val r = repo.identify(text.take(1500))) {
             is ApiResult.Success -> {
                 val name = r.data.standardName?.trim()
                 if (name.isNullOrEmpty() || name.equals("unknown", true)) {
@@ -87,7 +79,7 @@ class ScanViewModel : ViewModel() {
                 }
             }
             ApiResult.NetworkError -> _state.value = ScanState.Failed(R.string.error_network)
-            is ApiResult.Error -> _state.value = ScanState.Failed(if (r.code == 503) R.string.error_ai_busy else R.string.scan_not_found)
+            is ApiResult.Error -> _state.value = ScanState.Failed(R.string.scan_not_found)
         }
     }
 
@@ -112,5 +104,7 @@ class ScanViewModel : ViewModel() {
         }
     }
 
-    override fun onCleared() { }
+    override fun onCleared() {
+        recognizer.close()
+    }
 }
